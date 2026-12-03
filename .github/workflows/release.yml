@@ -1,0 +1,46 @@
+name: Release
+
+# Push a tag such as v0.1.0 to publish to npm and the MCP Registry.
+# The tag must match the version in package.json and in server.json.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing, provenance, and MCP Registry login
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: npm install -g npm@latest
+      - name: Tag matches package.json and server.json
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          test "$v" = "$(node -p 'require("./package.json").version')"
+          test "$v" = "$(node -p 'require("./server.json").version')"
+          test "$v" = "$(node -p 'require("./server.json").packages[0].version')"
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      # npm trusted publishing; NPM_TOKEN is only needed for the very first publish. prepack builds dist/.
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # The io.github.TwitterViewer/* namespace is proven by this workflow's GitHub OIDC token.
+      - name: Publish to the MCP Registry
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

@@ -1,0 +1,50 @@
+{
+  "name": "twitterviewer-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for reading public X (Twitter) posts, threads, profiles and replies as Markdown. Local stdio bridge to the hosted TwitterViewer MCP server.",
+  "mcpName": "io.github.TwitterViewer/twitterviewer",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "twitter", "x", "twitter-mcp", "markdown", "thread", "ai-agents", "twitterviewer"],
+  "homepage": "https://twitterviewer.ai/twitterviewer-mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TwitterViewer/twitterviewer-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TwitterViewer/twitterviewer-mcp/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/proxy.d.ts",
+      "default": "./dist/proxy.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/proxy.d.ts",
+  "bin": {
+    "twitterviewer-mcp": "dist/bin.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/bin.js', 0o755)\"",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^3",
+    "zod": "^4"
+  }
+}

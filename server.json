@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TwitterViewer/twitterviewer",
+  "title": "TwitterViewer",
+  "description": "Read public X (Twitter) posts, threads, profiles and replies as Markdown. Read-only.",
+  "websiteUrl": "https://twitterviewer.ai/twitterviewer-mcp-server",
+  "repository": {
+    "url": "https://github.com/TwitterViewer/twitterviewer-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "twitterviewer-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TWITTERVIEWER_API_KEY",
+          "description": "API key from https://twitterviewer.ai/account/api (needs Plus)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://twitterviewer.ai/mcp"
+    }
+  ]
+}
