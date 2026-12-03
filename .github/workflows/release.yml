@@ -35,9 +35,25 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       # npm trusted publishing; NPM_TOKEN is only needed for the very first publish. prepack builds dist/.
-      - run: npm publish --access public
+      # Skipped when this version is already on npm, so a re-run can finish the MCP Registry step.
+      - name: Publish to npm
+        run: |
+          if npm view "twitterviewer-mcp@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "twitterviewer-mcp@${GITHUB_REF_NAME#v} is already on npm"
+          else
+            npm publish --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # The MCP Registry checks the npm package, which can take a few minutes to become visible after publishing.
+      - name: Wait for the npm package
+        run: |
+          for i in $(seq 1 40); do
+            npm view "twitterviewer-mcp@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1 && exit 0
+            sleep 15
+          done
+          echo "twitterviewer-mcp@${GITHUB_REF_NAME#v} is still not visible on npm" >&2
+          exit 1
       # The io.github.TwitterViewer/* namespace is proven by this workflow's GitHub OIDC token.
       - name: Publish to the MCP Registry
         run: |
