@@ -1,6 +1,6 @@
 {
   "name": "twitterviewer-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for reading public X (Twitter) posts, threads, profiles and replies as Markdown. Local stdio bridge to the hosted TwitterViewer MCP server.",
   "mcpName": "io.github.TwitterViewer/twitterviewer",
   "keywords": ["mcp", "mcp-server", "model-context-protocol", "twitter", "x", "twitter-mcp", "markdown", "thread", "ai-agents", "twitterviewer"],
