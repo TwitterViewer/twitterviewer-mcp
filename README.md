@@ -2,6 +2,8 @@
 
 MCP server that lets AI agents read public X (Twitter) posts, threads, profiles and replies as Markdown. Three read-only tools, hosted by [TwitterViewer](https://twitterviewer.ai) at `https://twitterviewer.ai/mcp`. Independent service, not affiliated with X.
 
+**Just want to read X in a browser?** [twitterviewer.app](https://twitterviewer.app) is the TwitterViewer web app: paste a post link or @username to read public X posts, threads, replies and profiles, no X account needed. [twitterviewer.ai](https://twitterviewer.ai) is the developer API that this server calls.
+
 Using the tools needs a [Plus](https://twitterviewer.ai/pricing) subscription, on either connection. There are two ways to connect:
 
 | | Use it when | Sign-in |
